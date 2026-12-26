@@ -13,8 +13,7 @@ let state = store.load() || {
 };
 let nextId = state.expenses.reduce((m, e) => Math.max(m, e.id || 0), 0) + 1;
 
-function persist() { store.save(state); render();
-} }
+function persist() { store.save(state); render(); }
 
 /* ---- smart entry parser (heuristic, offline, no API keys) ----
  * Handles lines like:
@@ -115,7 +114,7 @@ function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&
 
 /* ---- events (app page only; tests.html shares this file) ---- */
 const IS_APP = !!document.getElementById('members');
-if (!IS_APP) { /* tests page: engine + parser only */ } else {
+if (IS_APP) {
 $('addMember').onclick = () => {
   const name = $('memberName').value.trim();
   if (!name || state.members.some(m => m.toLowerCase() === name.toLowerCase())) return;
