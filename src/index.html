@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SplitSahi — settle group expenses in the fewest UPI taps</title>
+<meta name="description" content="Local-first group expense splitter with a provably minimal settlement engine, paise-exact books and one-tap UPI deep links. No account, no server, works offline.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <h1>Split<span>Sahi</span></h1>
+  <p class="tag">Group expenses settled in the <b>fewest possible UPI taps</b> — paise-exact, offline, no sign-up.</p>
+</header>
+<main>
+  <section class="card">
+    <h2>1 · Who's splitting?</h2>
+    <div id="members" class="chips"></div>
+    <div class="row">
+      <input id="memberName" placeholder="add a name, Enter">
+      <button id="addMember">Add</button>
+    </div>
+    <div class="row">
+      <input id="upiName" placeholder="name for UPI ID" class="half">
+      <input id="upiVpa" placeholder="UPI ID (name@bank)" class="half">
+      <button id="addUpi">Save UPI</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Add expenses, any way you type them</h2>
+    <div class="row">
+      <input id="smartEntry" placeholder='e.g. "amit paid 1247.50 for dinner split among amit priya rahul"'>
+      <button id="addExpense">Add</button>
+    </div>
+    <p id="parseMsg" class="hint"></p>
+    <button id="loadDemo" class="ghost">Load a demo weekend-trip</button>
+  </section>
+
+  <section class="card">
+    <h2>3 · The books</h2>
+    <table id="balTable"><tbody id="balances"></tbody></table>
+    <div id="stats" class="muted"></div>
+  </section>
+
+  <section class="card">
+    <h2>4 · Settle up</h2>
+    <h3>Greedy engine</h3>
+    <ul id="greedy"></ul>
+    <div id="exactWrap">
+      <h3>Exact engine <span class="muted">(smallest possible number of transfers)</span></h3>
+      <ul id="exact"></ul>
+      <p id="exactNote" class="hint"></p>
+    </div>
+    <p id="verified" class="hint ok"></p>
+  </section>
+
+  <section class="card">
+    <h2>Proof, not vibes</h2>
+    <p>SplitSahi checks itself: integer-paise arithmetic end to end (no float drift), a live replay that every settlement zeroes the books, and an exact subset-sum engine that proves the minimal transfer count for groups up to 14.</p>
+    <p><a href="tests.html">Run the 24-test self-check suite →</a></p>
+  </section>
+
+  <section class="card muted-card">
+    <p>Your data never leaves this browser: everything lives in localStorage. <button id="exportData" class="ghost">Export JSON</button></p>
+  </section>
+</main>
+<footer>SplitSahi · built for the Global FinTech Innovation Challenge 2026 & GenHacks · code: github.com/alonefounder/splitsahi</footer>
+<script src="settlement.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
