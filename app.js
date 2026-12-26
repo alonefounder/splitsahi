@@ -13,7 +13,8 @@ let state = store.load() || {
 };
 let nextId = state.expenses.reduce((m, e) => Math.max(m, e.id || 0), 0) + 1;
 
-function persist() { store.save(state); render(); }
+function persist() { store.save(state); render();
+} }
 
 /* ---- smart entry parser (heuristic, offline, no API keys) ----
  * Handles lines like:
@@ -25,7 +26,7 @@ function persist() { store.save(state); render(); }
 function parseEntry(line, members) {
   const raw = line.trim().replace(/\s+/g, ' ');
   if (!raw) return { error: 'type something first' };
-  const words = raw.split(/[\s,]+/).filter(Boolean);
+  const words = raw.replace(/(\d),(?=\d{3}(\.\d{1,2})?\b)/g, '$1').split(/[\s,]+/).filter(Boolean);
   const lower = words.map(w => w.toLowerCase());
   const STOP = new Set(['paid', 'by', 'for', 'among', 'between', 'split', 'and', 'the', 'a', 'on']);
   const money = (w) => {
@@ -59,7 +60,7 @@ function parseEntry(line, members) {
       const next = lower[i + 1] || '';
       if (next === 'paid' || next === 'by' || money(words[i + 1]) || i === 0) { payer = name; continue; }
     }
-    if (name && payer !== null && i > 0 && !STOP.has(lw)) { if (!people) (people = []).push(name); continue; }
+    if (name && payer !== null && i > 0 && !STOP.has(lw)) { (people = people || []).push(name); continue; }
     if (!name && !amt && !STOP.has(lw)) descWords.push(w);
   }
 
@@ -112,7 +113,9 @@ function render() {
 
 function esc(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-/* ---- events ---- */
+/* ---- events (app page only; tests.html shares this file) ---- */
+const IS_APP = !!document.getElementById('members');
+if (!IS_APP) { /* tests page: engine + parser only */ } else {
 $('addMember').onclick = () => {
   const name = $('memberName').value.trim();
   if (!name || state.members.some(m => m.toLowerCase() === name.toLowerCase())) return;
@@ -159,3 +162,4 @@ $('exportData').onclick = () => {
   a.href = URL.createObjectURL(blob); a.download = (state.group || 'splitsahi') + '.json'; a.click();
 };
 render();
+}

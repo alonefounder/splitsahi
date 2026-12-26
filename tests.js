@@ -55,7 +55,7 @@ test('greedy moves total amount equal to total debt', () => {
 test('exact beats or matches greedy count', () => {
   const net = { A: 1000, B: -1000, C: 500, D: -500 }; // perfect pairwise pairs
   const g = settleGreedy(net), e = settleExact(net);
-  ok(e && e.count <= g.count, `exact ${e && e.count} vs greedy ${g.count}`);
+  ok(e && e.count <= g.length, `exact ${e && e.count} vs greedy ${g.length}`);
   ok(verify(e.transfers, net));
 });
 test('exact finds the subset trick greedy misses', () => {
@@ -64,7 +64,7 @@ test('exact finds the subset trick greedy misses', () => {
   const g = settleGreedy(net);
   const e = settleExact(net);
   ok(e, 'exact returned null');
-  ok(e.count < g.count, `expected exact ${e.count} < greedy ${g.count}`);
+  ok(e.count < g.length, `expected exact ${e.count} < greedy ${g.length}`);
   ok(e.count === 3, 'expected 3, got ' + e.count);
   ok(verify(e.transfers, net));
 });
@@ -131,6 +131,11 @@ test('parser: unknown payer errors', () => {
 });
 test('parser: rupee symbol and commas', () => {
   const r = P('amit paid ₹1,247.50 for dinner', M); eq(r.amountPaise, 124750);
+});
+
+test('exact on empty books is zero transfers', () => {
+  const e = settleExact({ A: 0, B: 0 });
+  eq(e.count, 0); eq(e.transfers, []);
 });
 
 /* --- runner --- */
